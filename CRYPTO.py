@@ -1695,5 +1695,12 @@ class CryptoApp:
 
 if __name__ == "__main__":
     root = tk.Tk()
+    try:
+        icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icon.png")
+        if os.path.exists(icon_path):
+            _app_icon = tk.PhotoImage(file=icon_path)
+            root.iconphoto(True, _app_icon)
+    except Exception:
+        pass
     app = CryptoApp(root)
     root.mainloop()
