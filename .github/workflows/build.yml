@@ -1,0 +1,32 @@
+name: Build CryptoApp EXE (Nuitka)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch: # Кнопка ручного запуска во вкладке Actions
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Скачивание кода
+        uses: actions/checkout@v7
+
+      - name: Установка Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Установка Nuitka и модулей для конвертации PNG в ICO
+        run: pip install nuitka imageio pillow
+
+      - name: Сборка EXE через Nuitka
+        run: python -m nuitka --onefile --msvc=latest --assume-yes-for-downloads --windows-console-mode=disable --enable-plugin=tk-inter --windows-icon-from-ico=icon.png --include-data-files=icon.png=icon.png --output-dir=dist --output-filename=CryptoApp.exe CRYPTO.py
+
+      - name: Сохранение результата
+        uses: actions/upload-artifact@v7
+        with:
+          name: CryptoApp-Windows
+          path: dist/CryptoApp.exe
+          archive: false
